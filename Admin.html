@@ -61,6 +61,22 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  }
 
  const profilePath=()=>user.id+'/profile-photo.jpg';
+ $('profileFile').addEventListener('change', function(){
+  const file = this.files[0];
+  const preview = $('profilePreview');
+
+  if (!file) return;
+
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    msg('केवल JPG, PNG या WebP फोटो चुनें।');
+    this.value = '';
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove('hidden');
+  msg('फोटो चुन ली गई है। अब अपलोड बटन दबाएँ।');
+});
  async function loadProfilePhoto(){
   const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
   const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
