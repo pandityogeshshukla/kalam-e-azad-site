@@ -696,6 +696,24 @@ nav.querySelectorAll('a').forEach(a=>{
    window.SUPABASE_URL,
    window.SUPABASE_ANON_KEY
   );
+  const profilePath='7ee74594-7241-4dd1-a34f-efa4db0003ec/profile-photo.jpg';
+
+const {data:profileData}=sb.storage.from('poet-media').getPublicUrl(profilePath);
+
+const profileImg=document.getElementById('profileImage');
+const profileFallback=document.getElementById('profilePlaceholder');
+
+profileImg.onload=()=>{
+  profileImg.style.display='block';
+  profileFallback.style.display='none';
+};
+
+profileImg.onerror=()=>{
+  profileImg.style.display='none';
+  profileFallback.style.display='block';
+};
+
+profileImg.src=profileData.publicUrl+'?t='+Date.now();
 
   const {data,error}=await sb
    .from('posts')
