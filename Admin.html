@@ -2,300 +2,31 @@
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | Kalam-e-Azad</title>
 <style>
-:root{
- --bg:#101012;
- --panel:#1b1b1e;
- --gold:#d6b36a;
- --text:#f3ecdf;
- --muted:#aaa196;
-}
-
-*{box-sizing:border-box}
-
-html,body{
- width:100%;
- min-width:320px;
- margin:0;
- overflow-x:hidden;
-}
-
-body{
- background:var(--bg);
- color:var(--text);
- font:16px system-ui,sans-serif;
-}
-
-.wrap{
- width:92%;
- max-width:900px;
- margin:28px auto;
-}
-
-h1,h2{color:var(--gold)}
-
-.box{
- background:var(--panel);
- padding:20px;
- border:1px solid #ffffff20;
- margin:16px 0;
- border-radius:9px;
-}
-
-label{
- display:block;
- margin:12px 0 6px;
- color:#ddcfb5;
-}
-
-input,textarea,select{
- width:100%;
- min-width:0;
- padding:12px;
- background:#101012;
- border:1px solid #504735;
- color:white;
- border-radius:5px;
- font:inherit;
-}
-
-textarea{min-height:150px}
-
-button{
- background:var(--gold);
- color:#17130b;
- border:0;
- padding:11px 17px;
- border-radius:5px;
- font-weight:bold;
- margin:10px 8px 0 0;
- min-height:44px;
- cursor:pointer;
-}
-
-button:disabled{opacity:.55}
-
-.secondary{
- background:transparent;
- color:var(--gold);
- border:1px solid var(--gold);
-}
-
-.muted{color:var(--muted);font-size:14px}
-
-.row{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.item{
- padding:14px 0;
- border-bottom:1px solid #ffffff20;
-}
-
-.status{
- padding:12px;
- background:#302719;
- margin:12px 0;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-
-.hidden{display:none}
-
-<style>
-:root{
- --bg:#101012;
- --panel:#1b1b1e;
- --gold:#d6b36a;
- --text:#f3ecdf;
- --muted:#aaa196;
-}
-
-*{box-sizing:border-box}
-
-html,body{
- margin:0;
- width:100%;
- min-width:320px;
- overflow-x:hidden;
-}
-
-body{
- background:var(--bg);
- color:var(--text);
- font:16px system-ui,sans-serif;
-}
-
-.wrap{
- width:94%;
- max-width:1100px;
- margin:25px auto;
-}
-
-h1,h2{color:var(--gold)}
-
-.box{
- background:var(--panel);
- padding:22px;
- border:1px solid #ffffff20;
- margin:16px 0;
- border-radius:9px;
-}
-
-label{
- display:block;
- margin:12px 0 6px;
- color:#ddcfb5;
-}
-
-input,textarea,select{
- width:100%;
- min-width:0;
- padding:12px;
- background:#101012;
- border:1px solid #504735;
- color:white;
- border-radius:5px;
- font:inherit;
-}
-
-textarea{min-height:150px}
-
-button{
- background:var(--gold);
- color:#17130b;
- border:0;
- padding:12px 18px;
- border-radius:5px;
- font-weight:bold;
- margin:10px 8px 0 0;
- min-height:44px;
- cursor:pointer;
-}
-
-button:disabled{opacity:.55}
-
-.secondary{
- background:transparent;
- color:var(--gold);
- border:1px solid var(--gold);
-}
-
-.muted{color:var(--muted);font-size:14px}
-
-.row{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:16px;
- align-items:start;
-}
-
-.item{
- padding:14px 0;
- border-bottom:1px solid #ffffff20;
-}
-
-.status{
- padding:12px;
- background:#302719;
- margin:12px 0;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-
-.hidden{display:none}
-
-@media(max-width:600px){ body{
-  font-size:18px;
- }
-
- h1{
-  font-size:28px;
-  line-height:1.4;
- }
-
- h2{
-  font-size:23px;
- }
-
- label{
-  font-size:17px;
- }
-
- input,select,textarea{
-  font-size:18px;
-  padding:15px;
- }
-
- textarea{
-  min-height:220px;
- }
-
- button{
-  font-size:18px;
-  min-height:50px;
- }
-
- .muted{
-  font-size:16px;
- }
-
- .status{
-  font-size:16px;
-  line-height:1.6;
- }
- .wrap{
-  width:94%;
-  margin:14px auto;
- }
-
- h1{font-size:24px}
- h2{font-size:20px}
-
- .box{
-  padding:15px;
-  margin:12px 0;
- }
-
- .row{
-  grid-template-columns:1fr 1fr;
-  gap:8px;
- }
-
- input,textarea,select{
-  font-size:16px;
-  padding:13px;
- }
-
- textarea{min-height:180px}
-
- button{
-  width:100%;
-  margin:8px 0 0;
-  padding:13px;
- }
-
- .item{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
- }
-
- .item strong{
-  width:100%;
-  overflow-wrap:anywhere;
- }
-}
-</style>
+:root{--bg:#101012;--panel:#1b1b1e;--gold:#d6b36a;--text:#f3ecdf;--muted:#aaa196}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif}
+.wrap{max-width:900px;width:92%;margin:28px auto}h1,h2{color:var(--gold)}
+.box{background:var(--panel);padding:20px;border:1px solid #ffffff20;margin:16px 0;border-radius:9px}
+label{display:block;margin:12px 0 6px;color:#ddcfb5}
+input,textarea,select{width:100%;padding:12px;background:#101012;border:1px solid #504735;color:white;border-radius:5px}
+textarea{min-height:150px}button{background:var(--gold);color:#17130b;border:0;padding:11px 17px;border-radius:5px;font-weight:bold;margin:10px 8px 0 0}
+button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.muted{color:var(--muted);font-size:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{padding:14px 0;border-bottom:1px solid #ffffff20}.status{padding:12px;background:#302719;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden{display:none}.preview{width:150px;height:180px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);display:block;margin:12px 0;background:#101012}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <h1>कलम-ए-आज़ाद · Admin</h1><p class="muted">केवल वेबसाइट मालिक के लिए। अपना पासवर्ड किसी से साझा न करें।</p>
 <div id="status" class="status">सेटअप जाँच रहे हैं…</div>
 <section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">ईमेल</label>
-<input id="email" type="email" autocomplete="username" placeholder="username">
+<input id="email" type="email" autocomplete="username" value="Yshukla0705@gmail.com">
 <label for="password">पासवर्ड</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" type="button">लॉगिन</button></section>
-<section id="app" class="hidden"><div class="box"><div class="row"><h2>नई रचना / बदलाव</h2>
+<section id="app" class="hidden">
+<div class="box"><h2>होमपेज प्रोफाइल फोटो</h2><p class="muted">यह फोटो वेबसाइट के मुख्य पेज पर आपके नाम के साथ दिखाई देगी। JPG, PNG या WebP चुनें।</p>
+<img id="profilePreview" class="preview hidden" alt="प्रोफाइल फोटो प्रीव्यू">
+<label for="profileFile">नई प्रोफाइल फोटो चुनें</label><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="profile-actions"><button id="uploadProfileBtn" type="button">फोटो अपलोड / बदलें</button><button class="secondary" id="deleteProfileBtn" type="button">फोटो हटाएँ</button></div>
+<p class="muted">फोटो बदलने पर पुरानी फोटो उसी जगह बदल जाएगी।</p></div>
+<div class="box"><div class="row"><h2>नई रचना / बदलाव</h2>
 <div><button class="secondary" id="logoutBtn" type="button">Logout</button></div></div>
 <input id="postId" type="hidden"><label for="title">शीर्षक</label><input id="title">
 <label for="category">प्रकार</label><select id="category"><option>शायरी</option><option>कविता</option><option>ग़ज़ल</option><option>नज़्म</option><option>लेख</option><option>अन्य</option></select>
@@ -326,8 +57,36 @@ button:disabled{opacity:.55}
   const {data:ok,error}=await sb.rpc('is_admin');
   if(error){showLogin('Admin जाँच में त्रुटि: '+error.message+'। Supabase में is_admin() फ़ंक्शन जाँचें।');return}
   if(!ok){await sb.auth.signOut();showLogin('यह अकाउंट Admin सूची में नहीं है। Supabase में Admin अनुमति जाँचें।');return}
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin लॉगिन सफल।');await loadPosts();
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin लॉगिन सफल।');await loadProfilePhoto();await loadPosts();
  }
+
+ const profilePath=()=>user.id+'/profile-photo.jpg';
+ async function loadProfilePhoto(){
+  const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
+  const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
+  img.src=data.publicUrl+'?t='+Date.now();
+ }
+ $('uploadProfileBtn').onclick=async()=>{
+  const file=$('profileFile').files[0];
+  if(!file){msg('पहले प्रोफाइल फोटो चुनें।');return}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg('केवल JPG, PNG या WebP फोटो चुनें।');return}
+  if(file.size>10*1024*1024){msg('फोटो 10 MB से छोटी होनी चाहिए।');return}
+  $('uploadProfileBtn').disabled=true;
+  try{
+   const {error}=await sb.storage.from('poet-media').upload(profilePath(),file,{upsert:true,contentType:file.type});
+   if(error)throw error;
+   $('profileFile').value='';await loadProfilePhoto();msg('प्रोफाइल फोटो अपलोड हो गई। अब होमपेज रिफ्रेश करें।');
+  }catch(e){msg('फोटो अपलोड नहीं हुई: '+(e.message||e))}
+  finally{$('uploadProfileBtn').disabled=false}
+ };
+ $('deleteProfileBtn').onclick=async()=>{
+  if(!confirm('होमपेज से प्रोफाइल फोटो हटाएँ?'))return;
+  try{
+   const {error}=await sb.storage.from('poet-media').remove([profilePath()]);
+   if(error)throw error;
+   $('profilePreview').classList.add('hidden');$('profilePreview').removeAttribute('src');msg('प्रोफाइल फोटो हटा दी गई। होमपेज पर नाम वाला डिज़ाइन दिखेगा।');
+  }catch(e){msg('फोटो हटाई नहीं गई: '+(e.message||e))}
+ };
  $('loginBtn').onclick=async()=>{
   const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
   if(error){msg('लॉगिन नहीं हुआ: '+error.message);return}user=data.user;await showApp();
