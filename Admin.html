@@ -62,6 +62,16 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 
  const profilePath=()=>user.id+'/profile-photo.jpg';
  $('profileFile').addEventListener('change', function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ const preview=$('profilePreview');
+ preview.src=URL.createObjectURL(file);
+ preview.classList.remove('hidden');
+
+ msg('फोटो चुन ली गई है। अब अपलोड बटन दबाएँ।');
+});
+ $('profileFile').addEventListener('change', function(){
   const file = this.files[0];
   const preview = $('profilePreview');
 
