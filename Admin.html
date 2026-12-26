@@ -12,12 +12,12 @@ textarea{min-height:150px}button{background:var(--gold);color:#17130b;border:0;p
 button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .muted{color:var(--muted);font-size:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{padding:14px 0;border-bottom:1px solid #ffffff20}.status{padding:12px;background:#302719;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.hidden{display:none}.preview{width:150px;height:180px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);display:block;margin:12px 0;background:#101012}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.hidden{display:none}.preview.hidden{display:none!important}.preview{width:150px;height:180px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);display:block;margin:12px 0;background:#101012}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <h1>कलम-ए-आज़ाद · Admin</h1><p class="muted">केवल वेबसाइट मालिक के लिए। अपना पासवर्ड किसी से साझा न करें।</p>
 <div id="status" class="status">सेटअप जाँच रहे हैं…</div>
 <section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">ईमेल</label>
-<input id="email" type="email" autocomplete="username" value="user">
+<input id="email" type="email" autocomplete="username" value="Yshukla0705@gmail.com">
 <label for="password">पासवर्ड</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" type="button">लॉगिन</button></section>
 <section id="app" class="hidden">
@@ -62,34 +62,22 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 
  const profilePath=()=>user.id+'/profile-photo.jpg';
  $('profileFile').addEventListener('change', function(){
- const file=this.files[0];
- if(!file)return;
-
- const preview=$('profilePreview');
- preview.src=URL.createObjectURL(file);
- preview.classList.remove('hidden');
-
- msg('फोटो चुन ली गई है। अब अपलोड बटन दबाएँ।');
-});
- $('profileFile').addEventListener('change', function(){
-  const file = this.files[0];
-  const preview = $('profilePreview');
-
-  if (!file) return;
-
-  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
-    msg('केवल JPG, PNG या WebP फोटो चुनें।');
-    this.value = '';
-    return;
+  const file=this.files && this.files[0];
+  const preview=$('profilePreview');
+  if(!file){preview.classList.add('hidden');preview.removeAttribute('src');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+   msg('केवल JPG, PNG या WebP फोटो चुनें।');this.value='';return;
   }
-
-  preview.src = URL.createObjectURL(file);
-  preview.classList.remove('hidden');
-  msg('फोटो चुन ली गई है। अब अपलोड बटन दबाएँ।');
-});
+  if(file.size>10*1024*1024){msg('फोटो 10 MB से छोटी होनी चाहिए।');this.value='';return;}
+  const localUrl=URL.createObjectURL(file);
+  preview.onload=()=>{preview.classList.remove('hidden');URL.revokeObjectURL(localUrl);};
+  preview.onerror=()=>{preview.classList.add('hidden');msg('फोटो का Preview नहीं खुला। दूसरी फोटो चुनें।');};
+  preview.src=localUrl;
+  msg('फोटो चुनी गई है। Preview देखकर अपलोड बटन दबाएँ।');
+ });
  async function loadProfilePhoto(){
   const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
-  const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
+  const img=$('profilePreview');img.classList.add('hidden');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
   img.src=data.publicUrl+'?t='+Date.now();
  }
  $('uploadProfileBtn').onclick=async()=>{
