@@ -17,13 +17,13 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <h1>कलम-ए-आज़ाद · Admin</h1><p class="muted">केवल वेबसाइट मालिक के लिए। अपना पासवर्ड किसी से साझा न करें।</p>
 <div id="status" class="status">सेटअप जाँच रहे हैं…</div>
 <section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">ईमेल</label>
-<input id="email" type="email" autocomplete="username" value="user">
+<input id="email" type="email" autocomplete="username" value="Yshukla0705@gmail.com">
 <label for="password">पासवर्ड</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" type="button">लॉगिन</button></section>
 <section id="app" class="hidden">
 <div class="box"><h2>होमपेज प्रोफाइल फोटो</h2><p class="muted">यह फोटो वेबसाइट के मुख्य पेज पर आपके नाम के साथ दिखाई देगी। JPG, PNG या WebP चुनें।</p>
 <img id="profilePreview" class="preview hidden" alt="प्रोफाइल फोटो प्रीव्यू">
-<label for="profileFile">नई प्रोफाइल फोटो चुनें</label><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp">
+<label for="profileFile">नई प्रोफाइल फोटो चुनें</label><input id="profileFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" capture="environment">
 <div class="profile-actions"><button id="uploadProfileBtn" type="button">फोटो अपलोड / बदलें</button><button class="secondary" id="deleteProfileBtn" type="button">फोटो हटाएँ</button></div>
 <p class="muted">फोटो बदलने पर पुरानी फोटो उसी जगह बदल जाएगी।</p></div>
 <div class="box"><div class="row"><h2>नई रचना / बदलाव</h2>
@@ -62,12 +62,22 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  }
 
  const profilePath=()=>PROFILE_OWNER_ID+'/profile-photo.jpg';
- $('profileFile').addEventListener('change',()=>{
-  profileSelectedFile=$('profileFile').files && $('profileFile').files[0] ? $('profileFile').files[0] : null;
+ function showSelectedProfileFile(file){
   const img=$('profilePreview');
-  if(profileSelectedFile){img.src=URL.createObjectURL(profileSelectedFile);img.classList.remove('hidden');msg('फोटो चुन ली गई है। अब फोटो अपलोड / बदलें दबाएँ।');}
-  else {msg('फोटो नहीं चुनी गई।');}
- });
+  if(!file){profileSelectedFile=null;msg('फोटो नहीं चुनी गई।');return;}
+  if(!file.type.startsWith('image/') && !/\.(jpe?g|png|webp)$/i.test(file.name||'')){
+   profileSelectedFile=null;msg('कृपया JPG, PNG या WebP फोटो चुनें।');return;
+  }
+  profileSelectedFile=file;
+  const reader=new FileReader();
+  reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('फोटो चुन ली गई है। अब फोटो अपलोड / बदलें दबाएँ।');};
+  reader.onerror=()=>{img.classList.add('hidden');msg('फोटो का Preview नहीं खुल पाया। दूसरी फोटो चुनें।');};
+  reader.readAsDataURL(file);
+ }
+ // Android gallery कुछ ब्राउज़र में input/change और focus के बाद फ़ाइल उपलब्ध कराती है।
+ $('profileFile').addEventListener('change',e=>showSelectedProfileFile(e.target.files && e.target.files[0]));
+ $('profileFile').addEventListener('input',e=>{if(e.target.files && e.target.files[0])showSelectedProfileFile(e.target.files[0]);});
+ window.addEventListener('focus',()=>{const f=$('profileFile').files && $('profileFile').files[0];if(f && f!==profileSelectedFile)showSelectedProfileFile(f);});
  async function loadProfilePhoto(){
   const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
   const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
