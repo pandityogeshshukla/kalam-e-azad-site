@@ -17,7 +17,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <h1>कलम-ए-आज़ाद · Admin</h1><p class="muted">केवल वेबसाइट मालिक के लिए। अपना पासवर्ड किसी से साझा न करें।</p>
 <div id="status" class="status">सेटअप जाँच रहे हैं…</div>
 <section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">ईमेल</label>
-<input id="email" type="email" autocomplete="username" value="Yshukla0705@gmail.com">
+<input id="email" type="email" autocomplete="username" value="user">
 <label for="password">पासवर्ड</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" type="button">लॉगिन</button></section>
 <section id="app" class="hidden">
@@ -29,7 +29,9 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <div class="box"><div class="row"><h2>नई रचना / बदलाव</h2>
 <div><button class="secondary" id="logoutBtn" type="button">Logout</button></div></div>
 <input id="postId" type="hidden"><label for="title">शीर्षक</label><input id="title">
-<label for="category">प्रकार</label><select id="category"><option>शायरी</option><option>कविता</option><option>ग़ज़ल</option><option>नज़्म</option><option>लेख</option><option>अन्य</option></select>
+<label for="category">रचना का प्रकार</label><select id="category"><option>शायरी</option><option>कविता</option><option>ग़ज़ल</option><option>नज़्म</option><option>लेख</option><option>अन्य</option></select>
+<label for="shayariCategory">शायरी की श्रेणी (Explore Shayari)</label><select id="shayariCategory"><option value="">सामान्य / कोई विशेष श्रेणी नहीं</option><option value="मोहब्बत">💗 Love Shayari</option><option value="एटीट्यूड">👑 Attitude Shayari</option><option value="दर्द">😢 Sad Shayari</option><option value="शुभकामना">💍 Anniversary Wishes</option><option value="दोस्ती">🤝 Dosti Shayari</option><option value="प्रेरणा">🔥 Motivational</option><option value="जन्मदिन">🎂 Birthday Shayari</option><option value="सुबह">🌅 Good Morning</option></select>
+<p class="muted">यह श्रेणी वेबसाइट के Explore Shayari बटन से रचना को जोड़ती है।</p>
 <label for="body">रचना</label><textarea id="body"></textarea><div class="row">
 <div><label for="tags">टैग (कॉमा से अलग)</label><input id="tags"></div>
 <div><label for="statusSelect">स्थिति</label><select id="statusSelect"><option value="draft">ड्राफ्ट</option><option value="published">प्रकाशित</option></select></div></div>
@@ -61,23 +63,26 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin लॉगिन सफल।');await loadProfilePhoto();await loadPosts();
  }
 
- const profilePath=()=>user.id+'/profile-photo.jpg';
+ const OWNER_ID='7ee74594-7241-4dd1-a34f-efa4db0003ec';
+ const profilePath=()=>OWNER_ID+'/profile-photo.jpg';
  async function loadProfilePhoto(){
   const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
   const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
   img.src=data.publicUrl+'?t='+Date.now();
  }
+ $('profileFile').addEventListener('change',()=>{const f=$('profileFile').files&&$('profileFile').files[0];if(!f){msg('कोई फोटो चयन नहीं हुई।');return}if(!f.type.startsWith('image/')){msg('कृपया JPG, PNG या WebP फोटो चुनें।');$('profileFile').value='';return}const u=URL.createObjectURL(f);$('profilePreview').src=u;$('profilePreview').classList.remove('hidden');msg('फोटो चुनी गई है। अब “फोटो अपलोड / बदलें” दबाएँ।')});
  $('uploadProfileBtn').onclick=async()=>{
-  const file=$('profileFile').files[0];
-  if(!file){msg('पहले प्रोफाइल फोटो चुनें।');return}
+  const input=$('profileFile');const file=input.files&&input.files.item(0);
+  if(!file){msg('पहले “नई प्रोफाइल फोटो चुनें” दबाकर फोटो चुनें।');return}
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg('केवल JPG, PNG या WebP फोटो चुनें।');return}
   if(file.size>10*1024*1024){msg('फोटो 10 MB से छोटी होनी चाहिए।');return}
-  $('uploadProfileBtn').disabled=true;
+  $('uploadProfileBtn').disabled=true;msg('फोटो अपलोड हो रही है…');
   try{
-   const {error}=await sb.storage.from('poet-media').upload(profilePath(),file,{upsert:true,contentType:file.type});
+   const bucket=sb.storage.from('poet-media');const path=profilePath();
+   const {error}=await bucket.upload(path,file,{upsert:true,contentType:file.type,cacheControl:'0'});
    if(error)throw error;
-   $('profileFile').value='';await loadProfilePhoto();msg('प्रोफाइल फोटो अपलोड हो गई। अब होमपेज रिफ्रेश करें।');
-  }catch(e){msg('फोटो अपलोड नहीं हुई: '+(e.message||e))}
+   input.value='';await loadProfilePhoto();msg('प्रोफाइल फोटो सफलतापूर्वक अपलोड हो गई। Homepage रिफ्रेश करें।');
+  }catch(e){msg('फोटो अपलोड नहीं हुई: '+(e.message||e)+'. यदि RLS/permission लिखा है तो poet-media Storage में इस Admin user को upload और update की अनुमति चाहिए।')}
   finally{$('uploadProfileBtn').disabled=false}
  };
  $('deleteProfileBtn').onclick=async()=>{
@@ -93,7 +98,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   if(error){msg('लॉगिन नहीं हुआ: '+error.message);return}user=data.user;await showApp();
  };
  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
- $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='शायरी';$('statusSelect').value='draft';$('media').value='';$('dailyShayari').checked=false;msg('नया फॉर्म तैयार है।')};
+ $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='शायरी';$('shayariCategory').value='';$('statusSelect').value='draft';$('media').value='';$('dailyShayari').checked=false;msg('नया फॉर्म तैयार है।')};
  $('saveBtn').onclick=async()=>{
   if(!$('title').value.trim()||!$('body').value.trim()){msg('शीर्षक और रचना भरें।');return}
   $('saveBtn').disabled=true;
@@ -104,7 +109,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
     const {error}=await sb.storage.from('poet-media').upload(path,file);
     if(error){msg('फाइल अपलोड त्रुटि: '+error.message);return}media_path=path}
    const row={title:$('title').value.trim(),content:$('body').value,category:$('category').value,status:$('statusSelect').value,
-    tags:[...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean).filter(x=>x!=='आज की शायरी'),...($('dailyShayari').checked?['आज की शायरी']:[])],updated_at:new Date().toISOString()};
+    tags:[...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean).filter(x=>!['आज की शायरी','मोहब्बत','एटीट्यूड','दर्द','शुभकामना','दोस्ती','प्रेरणा','जन्मदिन','सुबह'].includes(x)),...($('shayariCategory').value?[$('shayariCategory').value]:[]),...($('dailyShayari').checked?['आज की शायरी']:[])],updated_at:new Date().toISOString()};
    if(media_path)row.media_path=media_path;
    const id=$('postId').value;const result=id?await sb.from('posts').update(row).eq('id',id):await sb.from('posts').insert(row);
    if(result.error){msg('सेव नहीं हुआ: '+result.error.message);return}
@@ -119,7 +124,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
    const d=document.createElement('div');d.className='item';const t=document.createElement('strong');
    t.textContent=p.title+' · '+p.category+' · '+p.status;
    const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
-   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'शायरी';
+   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'शायरी';$('shayariCategory').value=(Array.isArray(p.tags)?p.tags.find(x=>['मोहब्बत','एटीट्यूड','दर्द','शुभकामना','दोस्ती','प्रेरणा','जन्मदिन','सुबह'].includes(x)):'')||'';
     $('body').value=p.content||'';$('tags').value=Array.isArray(p.tags)?p.tags.join(', '):'';$('statusSelect').value=p.status||'draft';$('dailyShayari').checked=Array.isArray(p.tags)&&p.tags.includes('आज की शायरी');window.scrollTo(0,0)};
    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete';
    del.onclick=async()=>{if(!confirm('यह रचना हटाएँ?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
