@@ -23,7 +23,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <section id="app" class="hidden">
 <div class="box"><h2>Homepage Profile Photo</h2><p class="muted">This photo will appear next to your name on the homepage. Choose JPG, PNG, or WebP.</p>
 <img id="profilePreview" class="preview hidden" alt="Profile photo preview">
-<label for="profileFile">Choose a profile photo from Gallery</label><input id="profileFile" type="file" accept="image/*" onchange="window.kalamProfileFileChanged && window.kalamProfileFileChanged(this)"><p id="profileFileName" class="muted">No photo selected yet.</p>
+<label for="profileFile">Choose a profile photo from Gallery</label><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp" /><p id="profileFileName" class="muted" aria-live="polite">No photo selected yet.</p><button id="checkProfileFileBtn" class="secondary" type="button">Check selected photo</button>
 <div class="profile-actions"><button id="uploadProfileBtn" type="button">Upload / Change Photo</button><button class="secondary" id="deleteProfileBtn" type="button">Remove Photo</button></div>
 <p class="muted">Uploading a new photo will replace the existing one.</p></div>
 <div class="box"><div class="row"><h2>New Post / Edit Post</h2>
@@ -91,11 +91,22 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   reader.onerror=()=>{img.classList.add('hidden');msg('Could not preview the photo. Please choose another photo.');};
   reader.readAsDataURL(file);
  }
- // Android gallery कुछ ब्राउज़र में input/change और focus के बाद फ़ाइल उपलब्ध कराती है।
- window.kalamProfileFileChanged=input=>showSelectedProfileFile(input.files && input.files[0]);
- $('profileFile').addEventListener('change',e=>showSelectedProfileFile(e.target.files && e.target.files[0]));
- $('profileFile').addEventListener('input',e=>{if(e.target.files && e.target.files[0])showSelectedProfileFile(e.target.files[0]);});
- window.addEventListener('focus',()=>{const f=$('profileFile').files && $('profileFile').files[0];if(f && f!==profileSelectedFile)showSelectedProfileFile(f);});
+ // Android gallery/file picker: listen at input, change, and document level.
+ const profileInput=$('profileFile');
+ function syncProfileFile(){
+  const f=profileInput && profileInput.files && profileInput.files.length ? profileInput.files[0] : null;
+  if(f && f!==profileSelectedFile) showSelectedProfileFile(f);
+  return f;
+ }
+ profileInput.addEventListener('change',syncProfileFile);
+ profileInput.addEventListener('input',syncProfileFile);
+ document.addEventListener('change',e=>{if(e.target && e.target.id==='profileFile')syncProfileFile();},true);
+ $('checkProfileFileBtn').addEventListener('click',()=>{
+  const f=syncProfileFile();
+  if(!f) msg('Browser ने चुनी हुई फोटो वेबसाइट तक नहीं भेजी। Chrome में Admin पेज खोलकर फिर कोशिश करें।');
+ });
+ window.addEventListener('focus',()=>setTimeout(syncProfileFile,300));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(syncProfileFile,300);});
  async function loadProfilePhoto(){
   const {data}=sb.storage.from('poet-media').getPublicUrl(profilePath());
   const img=$('profilePreview');img.onload=()=>img.classList.remove('hidden');img.onerror=()=>img.classList.add('hidden');
