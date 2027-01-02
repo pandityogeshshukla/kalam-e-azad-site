@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | Kalam-e-Azad</title>
 <style>
 :root{--bg:#101012;--panel:#1b1b1e;--gold:#d6b36a;--text:#f3ecdf;--muted:#aaa196}
@@ -14,42 +14,42 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 .item{padding:14px 0;border-bottom:1px solid #ffffff20}.status{padding:12px;background:#302719;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden{display:none}.preview{width:150px;height:180px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);display:block;margin:12px 0;background:#101012}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
-<h1>рдХрд▓рдо-рдП-рдЖрдЬрд╝рд╛рдж ┬╖ Admin</h1><p class="muted">рдХреЗрд╡рд▓ рд╡реЗрдмрд╕рд╛рдЗрдЯ рдорд╛рд▓рд┐рдХ рдХреЗ рд▓рд┐рдПред рдЕрдкрдирд╛ рдкрд╛рд╕рд╡рд░реНрдб рдХрд┐рд╕реА рд╕реЗ рд╕рд╛рдЭрд╛ рди рдХрд░реЗрдВред</p>
-<div id="status" class="status">рд╕реЗрдЯрдЕрдк рдЬрд╛рдБрдЪ рд░рд╣реЗ рд╣реИрдВтАж</div>
-<section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">рдИрдореЗрд▓</label>
-<input id="email" type="email" autocomplete="username" value="Yshukla0705@gmail.com">
-<label for="password">рдкрд╛рд╕рд╡рд░реНрдб</label><input id="password" type="password" autocomplete="current-password">
-<button id="loginBtn" type="button">рд▓реЙрдЧрд┐рди</button></section>
+<h1>Kalam-e-Azad · Admin</h1><p class="muted">For website owner only. Never share your password.</p>
+<div id="status" class="status">Checking setup…</div>
+<section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" value="user">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+<button id="loginBtn" type="button">Log In</button></section>
 <section id="app" class="hidden">
-<div class="box"><h2>рд╣реЛрдордкреЗрдЬ рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ</h2><p class="muted">рдпрд╣ рдлреЛрдЯреЛ рд╡реЗрдмрд╕рд╛рдЗрдЯ рдХреЗ рдореБрдЦреНрдп рдкреЗрдЬ рдкрд░ рдЖрдкрдХреЗ рдирд╛рдо рдХреЗ рд╕рд╛рде рджрд┐рдЦрд╛рдИ рджреЗрдЧреАред JPG, PNG рдпрд╛ WebP рдЪреБрдиреЗрдВред</p>
-<img id="profilePreview" class="preview hidden" alt="рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рдкреНрд░реАрд╡реНрдпреВ">
-<label for="profileFile">рдирдИ рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рдЪреБрдиреЗрдВ</label><input id="profileFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" capture="environment">
-<div class="profile-actions"><button id="uploadProfileBtn" type="button">рдлреЛрдЯреЛ рдЕрдкрд▓реЛрдб / рдмрджрд▓реЗрдВ</button><button class="secondary" id="deleteProfileBtn" type="button">рдлреЛрдЯреЛ рд╣рдЯрд╛рдПрдБ</button></div>
-<p class="muted">рдлреЛрдЯреЛ рдмрджрд▓рдиреЗ рдкрд░ рдкреБрд░рд╛рдиреА рдлреЛрдЯреЛ рдЙрд╕реА рдЬрдЧрд╣ рдмрджрд▓ рдЬрд╛рдПрдЧреАред</p></div>
-<div class="box"><div class="row"><h2>рдирдИ рд░рдЪрдирд╛ / рдмрджрд▓рд╛рд╡</h2>
+<div class="box"><h2>Homepage Profile Photo</h2><p class="muted">This photo will appear next to your name on the homepage. Choose JPG, PNG, or WebP.</p>
+<img id="profilePreview" class="preview hidden" alt="Profile photo preview">
+<label for="profileFile">Choose a new profile photo</label><input id="profileFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" capture="environment">
+<div class="profile-actions"><button id="uploadProfileBtn" type="button">Upload / Change Photo</button><button class="secondary" id="deleteProfileBtn" type="button">Remove Photo</button></div>
+<p class="muted">Uploading a new photo will replace the existing one.</p></div>
+<div class="box"><div class="row"><h2>New Post / Edit Post</h2>
 <div><button class="secondary" id="logoutBtn" type="button">Logout</button></div></div>
-<input id="postId" type="hidden"><label for="title">рд╢реАрд░реНрд╖рдХ</label><input id="title">
-<label for="category">рдкреНрд░рдХрд╛рд░</label><select id="category"><option>рд╢рд╛рдпрд░реА</option><option>рдХрд╡рд┐рддрд╛</option><option>рдЧрд╝рдЬрд╝рд▓</option><option>рдирдЬрд╝реНрдо</option><option>рд▓реЗрдЦ</option><option>рдЕрдиреНрдп</option></select>
-<label for="body">рд░рдЪрдирд╛</label><textarea id="body"></textarea>
-<label for="shayariCategory">Explore Shayari рдХреИрдЯреЗрдЧрд░реА</label>
+<input id="postId" type="hidden"><label for="title">Title</label><input id="title">
+<label for="category">Type</label><select id="category"><option>Shayari</option><option>Poem</option><option>Ghazal</option><option>Nazm</option><option>Article</option><option>Other</option></select>
+<label for="body">Content</label><textarea id="body"></textarea>
+<label for="shayariCategory">Explore Shayari Category</label>
 <select id="shayariCategory">
-<option value="">рдХреИрдЯреЗрдЧрд░реА рдЪреБрдиреЗрдВ (рд╡реИрдХрд▓реНрдкрд┐рдХ)</option>
-<option value="Love Shayari">ЁЯТЮ Love Shayari</option>
-<option value="Zindagi Shayari">тЭдя╕П Zindagi Shayari</option>
-<option value="Sad Shayari">ЁЯШв Sad Shayari</option>
-<option value="Anniversary Wishes">ЁЯТН Anniversary Wishes</option>
-<option value="Dosti Shayari">ЁЯдЭ Dosti Shayari</option>
-<option value="Motivational">ЁЯФе Motivational</option>
-<option value="Birthday Shayari">ЁЯОВ Birthday Shayari</option>
-<option value="Good Morning">ЁЯМЕ Good Morning</option>
+<option value="">Select a category (optional)</option>
+<option value="Love Shayari">💞 Love Shayari</option>
+<option value="Zindagi Shayari">❤️ Zindagi Shayari</option>
+<option value="Sad Shayari">😢 Sad Shayari</option>
+<option value="Anniversary Wishes">💍 Anniversary Wishes</option>
+<option value="Dosti Shayari">🤝 Dosti Shayari</option>
+<option value="Motivational">🔥 Motivational</option>
+<option value="Birthday Shayari">🎂 Birthday Shayari</option>
+<option value="Good Morning">🌅 Good Morning</option>
 </select>
 <div class="row">
-<div><label for="tags">рдЕрддрд┐рд░рд┐рдХреНрдд рдЯреИрдЧ (рдХреЙрдорд╛ рд╕реЗ рдЕрд▓рдЧ)</label><input id="tags"></div>
-<div><label for="statusSelect">рд╕реНрдерд┐рддрд┐</label><select id="statusSelect"><option value="draft">рдбреНрд░рд╛рдлреНрдЯ</option><option value="published">рдкреНрд░рдХрд╛рд╢рд┐рдд</option></select></div></div>
-<label for="media">рдлреЛрдЯреЛ / рдСрдбрд┐рдпреЛ / рд╡реАрдбрд┐рдпреЛ / PDF / DOC / DOCX (рдЕрдзрд┐рдХрддрдо 50 MB)</label>
+<div><label for="tags">Additional Tags (comma-separated)</label><input id="tags"></div>
+<div><label for="statusSelect">Status</label><select id="statusSelect"><option value="draft">Draft</option><option value="published">Published</option></select></div></div>
+<label for="media">Photo / Audio / Video / PDF / DOC / DOCX (max 50 MB)</label>
 <input id="media" type="file" accept="image/*,audio/*,video/mp4,.pdf,.doc,.docx">
-<button id="saveBtn" type="button">рд╕реЗрд╡ рдХрд░реЗрдВ</button><button class="secondary" id="clearBtn" type="button">рдирдпрд╛ рдлреЙрд░реНрдо</button></div>
-<div class="box"><h2>рдЖрдкрдХреА рд░рдЪрдирд╛рдПрдБ</h2><div id="posts"></div></div></section></main>
+<button id="saveBtn" type="button">Save</button><button class="secondary" id="clearBtn" type="button">New Form</button></div>
+<div class="box"><h2>आपकी Contentएँ</h2><div id="posts"></div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -59,35 +59,35 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  const msg=s=>{$('status').textContent=s};
  function showLogin(s){$('login').classList.remove('hidden');$('app').classList.add('hidden');msg(s)}
  async function init(){
-  if(!window.supabase){msg('Supabase рд▓рд╛рдЗрдмреНрд░реЗрд░реА рд▓реЛрдб рдирд╣реАрдВ рд╣реБрдИред рдЗрдВрдЯрд░рдиреЗрдЯ рдЬрд╛рдБрдЪреЗрдВ рдФрд░ Refresh рдХрд░реЗрдВред');return}
+  if(!window.supabase){msg('Supabase library did not load. Check your internet connection and refresh.');return}
   if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_ANON_KEY.includes('PASTE_')){
-   msg('config.js рдореЗрдВ Supabase URL рдФрд░ Publishable/anon key рдирд╣реАрдВ рдорд┐рд▓реАред Secret/service_role key рдХрднреА рди рдбрд╛рд▓реЗрдВред');return}
+   msg('Supabase URL and publishable/anon key were not found in config.js. Never enter a secret/service_role key.');return}
   try{sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
    const {data,error}=await sb.auth.getSession();if(error)throw error;
-   if(data.session){user=data.session.user;await showApp()}else showLogin('рд╕реЗрдЯрдЕрдк рд▓реЛрдб рд╣реЛ рдЧрдпрд╛ред Admin рдИрдореЗрд▓ рдФрд░ рдкрд╛рд╕рд╡рд░реНрдб рдбрд╛рд▓рдХрд░ рд▓реЙрдЧрд┐рди рдХрд░реЗрдВред');
-  }catch(e){msg('Supabase рдХрдиреЗрдХреНрд╢рди рддреНрд░реБрдЯрд┐: '+(e.message||e))}
+   if(data.session){user=data.session.user;await showApp()}else showLogin('सेटअप लोड हो गया। Admin Email और Password डालकर Log In करें।');
+  }catch(e){msg('Supabase connection error: '+(e.message||e))}
  }
  async function showApp(){
   const {data:ok,error}=await sb.rpc('is_admin');
-  if(error){showLogin('Admin рдЬрд╛рдБрдЪ рдореЗрдВ рддреНрд░реБрдЯрд┐: '+error.message+'ред Supabase рдореЗрдВ is_admin() рдлрд╝рдВрдХреНрд╢рди рдЬрд╛рдБрдЪреЗрдВред');return}
-  if(!ok){await sb.auth.signOut();showLogin('рдпрд╣ рдЕрдХрд╛рдЙрдВрдЯ Admin рд╕реВрдЪреА рдореЗрдВ рдирд╣реАрдВ рд╣реИред Supabase рдореЗрдВ Admin рдЕрдиреБрдорддрд┐ рдЬрд╛рдБрдЪреЗрдВред');return}
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin рд▓реЙрдЧрд┐рди рд╕рдлрд▓ред');await loadProfilePhoto();await loadPosts();
+  if(error){showLogin('Admin check error: '+error.message+'. Check the is_admin() function in Supabase.');return}
+  if(!ok){await sb.auth.signOut();showLogin('This account is not in the Admin list. Check admin permissions in Supabase.');return}
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin Log In सफल।');await loadProfilePhoto();await loadPosts();
  }
 
  const profilePath=()=>PROFILE_OWNER_ID+'/profile-photo.jpg';
  function showSelectedProfileFile(file){
   const img=$('profilePreview');
-  if(!file){profileSelectedFile=null;msg('рдлреЛрдЯреЛ рдирд╣реАрдВ рдЪреБрдиреА рдЧрдИред');return;}
+  if(!file){profileSelectedFile=null;msg('No photo selected.');return;}
   if(!file.type.startsWith('image/') && !/\.(jpe?g|png|webp)$/i.test(file.name||'')){
-   profileSelectedFile=null;msg('рдХреГрдкрдпрд╛ JPG, PNG рдпрд╛ WebP рдлреЛрдЯреЛ рдЪреБрдиреЗрдВред');return;
+   profileSelectedFile=null;msg('Please choose a JPG, PNG, or WebP photo.');return;
   }
   profileSelectedFile=file;
   const reader=new FileReader();
-  reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('рдлреЛрдЯреЛ рдЪреБрди рд▓реА рдЧрдИ рд╣реИред рдЕрдм рдлреЛрдЯреЛ рдЕрдкрд▓реЛрдб / рдмрджрд▓реЗрдВ рджрдмрд╛рдПрдБред');};
-  reader.onerror=()=>{img.classList.add('hidden');msg('рдлреЛрдЯреЛ рдХрд╛ Preview рдирд╣реАрдВ рдЦреБрд▓ рдкрд╛рдпрд╛ред рджреВрд╕рд░реА рдлреЛрдЯреЛ рдЪреБрдиреЗрдВред');};
+  reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('फोटो चुन ली गई है। अब Upload / Change Photo दबाएँ।');};
+  reader.onerror=()=>{img.classList.add('hidden');msg('Could not preview the photo. Please choose another photo.');};
   reader.readAsDataURL(file);
  }
- // Android gallery рдХреБрдЫ рдмреНрд░рд╛рдЙрдЬрд╝рд░ рдореЗрдВ input/change рдФрд░ focus рдХреЗ рдмрд╛рдж рдлрд╝рд╛рдЗрд▓ рдЙрдкрд▓рдмреНрдз рдХрд░рд╛рддреА рд╣реИред
+ // Android gallery कुछ ब्राउज़र में input/change और focus के बाद फ़ाइल उपलब्ध कराती है।
  $('profileFile').addEventListener('change',e=>showSelectedProfileFile(e.target.files && e.target.files[0]));
  $('profileFile').addEventListener('input',e=>{if(e.target.files && e.target.files[0])showSelectedProfileFile(e.target.files[0]);});
  window.addEventListener('focus',()=>{const f=$('profileFile').files && $('profileFile').files[0];if(f && f!==profileSelectedFile)showSelectedProfileFile(f);});
@@ -98,63 +98,63 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  }
  $('uploadProfileBtn').onclick=async()=>{
   const file=profileSelectedFile || ($('profileFile').files && $('profileFile').files[0]);
-  if(!file){msg('рдкрд╣рд▓реЗ рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рдЪреБрдиреЗрдВред');return}
+  if(!file){msg('Please select a profile photo first.');return}
   const ext=(file.name.split('.').pop()||'').toLowerCase();
   const mime=file.type || ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[ext]||'');
-  if(!['image/jpeg','image/png','image/webp'].includes(mime)){msg('рдХреЗрд╡рд▓ JPG, PNG рдпрд╛ WebP рдлреЛрдЯреЛ рдЪреБрдиреЗрдВред');return}
-  if(file.size>10*1024*1024){msg('рдлреЛрдЯреЛ 10 MB рд╕реЗ рдЫреЛрдЯреА рд╣реЛрдиреА рдЪрд╛рд╣рд┐рдПред');return}
+  if(!['image/jpeg','image/png','image/webp'].includes(mime)){msg('Please choose only a JPG, PNG, or WebP photo.');return}
+  if(file.size>10*1024*1024){msg('Photo must be smaller than 10 MB.');return}
   $('uploadProfileBtn').disabled=true;
   try{
    const {error}=await sb.storage.from('poet-media').upload(profilePath(),file,{upsert:true,contentType:mime,cacheControl:'0'});
    if(error)throw error;
-   $('profileFile').value='';profileSelectedFile=null;await loadProfilePhoto();msg('рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рдЕрдкрд▓реЛрдб рд╣реЛ рдЧрдИред рдЕрдм рд╣реЛрдордкреЗрдЬ рд░рд┐рдлреНрд░реЗрд╢ рдХрд░реЗрдВред');
-  }catch(e){msg('рдлреЛрдЯреЛ рдЕрдкрд▓реЛрдб рдирд╣реАрдВ рд╣реБрдИ: '+(e.message||e))}
+   $('profileFile').value='';profileSelectedFile=null;await loadProfilePhoto();msg('Profile photo uploaded. Refresh the homepage.');
+  }catch(e){msg('Photo upload failed: '+(e.message||e))}
   finally{$('uploadProfileBtn').disabled=false}
  };
  $('deleteProfileBtn').onclick=async()=>{
-  if(!confirm('рд╣реЛрдордкреЗрдЬ рд╕реЗ рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рд╣рдЯрд╛рдПрдБ?'))return;
+  if(!confirm('होमपेज से प्रोफाइल Remove Photo?'))return;
   try{
    const {error}=await sb.storage.from('poet-media').remove([profilePath()]);
    if(error)throw error;
-   $('profilePreview').classList.add('hidden');$('profilePreview').removeAttribute('src');msg('рдкреНрд░реЛрдлрд╛рдЗрд▓ рдлреЛрдЯреЛ рд╣рдЯрд╛ рджреА рдЧрдИред рд╣реЛрдордкреЗрдЬ рдкрд░ рдирд╛рдо рд╡рд╛рд▓рд╛ рдбрд┐рдЬрд╝рд╛рдЗрди рджрд┐рдЦреЗрдЧрд╛ред');
-  }catch(e){msg('рдлреЛрдЯреЛ рд╣рдЯрд╛рдИ рдирд╣реАрдВ рдЧрдИ: '+(e.message||e))}
+   $('profilePreview').classList.add('hidden');$('profilePreview').removeAttribute('src');msg('Profile photo removed. The name design will appear on the homepage.');
+  }catch(e){msg('Could not remove photo: '+(e.message||e))}
  };
  $('loginBtn').onclick=async()=>{
   const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-  if(error){msg('рд▓реЙрдЧрд┐рди рдирд╣реАрдВ рд╣реБрдЖ: '+error.message);return}user=data.user;await showApp();
+  if(error){msg('Log In नहीं हुआ: '+error.message);return}user=data.user;await showApp();
  };
  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
- $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='рд╢рд╛рдпрд░реА';$('shayariCategory').value='';$('statusSelect').value='draft';$('media').value='';msg('рдирдпрд╛ рдлреЙрд░реНрдо рддреИрдпрд╛рд░ рд╣реИред')};
+ $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='Shayari';$('shayariCategory').value='';$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
  $('saveBtn').onclick=async()=>{
-  if(!$('title').value.trim()||!$('body').value.trim()){msg('рд╢реАрд░реНрд╖рдХ рдФрд░ рд░рдЪрдирд╛ рднрд░реЗрдВред');return}
+  if(!$('title').value.trim()||!$('body').value.trim()){msg('Title और Content भरें।');return}
   $('saveBtn').disabled=true;
   try{
    let media_path=null;const file=$('media').files[0];
-   if(file){if(file.size>50*1024*1024){msg('рдлрд╛рдЗрд▓ 50 MB рд╕реЗ рдмрдбрд╝реА рд╣реИред');return}
+   if(file){if(file.size>50*1024*1024){msg('File is larger than 50 MB.');return}
     const safe=file.name.replace(/[^\w.\-]/g,'_'),path=user.id+'/'+Date.now()+'-'+safe;
     const {error}=await sb.storage.from('poet-media').upload(path,file);
-    if(error){msg('рдлрд╛рдЗрд▓ рдЕрдкрд▓реЛрдб рддреНрд░реБрдЯрд┐: '+error.message);return}media_path=path}
+    if(error){msg('File upload error: '+error.message);return}media_path=path}
    const row={title:$('title').value.trim(),content:$('body').value,category:$('category').value,status:$('statusSelect').value,
     tags:[...new Set([...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),$('shayariCategory').value].filter(Boolean))],updated_at:new Date().toISOString()};
    if(media_path)row.media_path=media_path;
    const id=$('postId').value;const result=id?await sb.from('posts').update(row).eq('id',id):await sb.from('posts').insert(row);
-   if(result.error){msg('рд╕реЗрд╡ рдирд╣реАрдВ рд╣реБрдЖ: '+result.error.message);return}
-   $('clearBtn').click();msg('рд░рдЪрдирд╛ рд╕реЗрд╡ рд╣реЛ рдЧрдИред');await loadPosts();
-  }catch(e){msg('рддреНрд░реБрдЯрд┐: '+(e.message||e))}finally{$('saveBtn').disabled=false}
+   if(result.error){msg('Could not save: '+result.error.message);return}
+   $('clearBtn').click();msg('Content सेव हो गई।');await loadPosts();
+  }catch(e){msg('त्रुटि: '+(e.message||e))}finally{$('saveBtn').disabled=false}
  };
  async function loadPosts(){
   const {data,error}=await sb.from('posts').select('*').order('created_at',{ascending:false});
-  if(error){$('posts').textContent='рд░рдЪрдирд╛рдПрдБ рд▓реЛрдб рдирд╣реАрдВ рд╣реБрдИрдВ: '+error.message;return}
+  if(error){$('posts').textContent='Contentएँ लोड नहीं हुईं: '+error.message;return}
   $('posts').innerHTML='';
   (data||[]).forEach(p=>{
    const d=document.createElement('div');d.className='item';const t=document.createElement('strong');
-   t.textContent=p.title+' ┬╖ '+p.category+' ┬╖ '+p.status;
+   t.textContent=p.title+' · '+p.category+' · '+p.status;
    const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
-   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'рд╢рд╛рдпрд░реА';
+   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'Shayari';
     $('body').value=p.content||'';const postTags=Array.isArray(p.tags)?p.tags:[];const exploreCats=['Love Shayari','Zindagi Shayari','Sad Shayari','Anniversary Wishes','Dosti Shayari','Motivational','Birthday Shayari','Good Morning'];$('shayariCategory').value=exploreCats.find(x=>postTags.includes(x))||'';$('tags').value=postTags.filter(x=>!exploreCats.includes(x)).join(', ');$('statusSelect').value=p.status||'draft';window.scrollTo(0,0)};
    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete';
-   del.onclick=async()=>{if(!confirm('рдпрд╣ рд░рдЪрдирд╛ рд╣рдЯрд╛рдПрдБ?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
-    msg(error?'рд╣рдЯрд╛рдиреЗ рдореЗрдВ рддреНрд░реБрдЯрд┐: '+error.message:'рд░рдЪрдирд╛ рд╣рдЯрд╛ рджреА рдЧрдИред');await loadPosts()};
+   del.onclick=async()=>{if(!confirm('यह Content हटाएँ?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
+    msg(error?'Delete error: '+error.message:'Content हटा दी गई।');await loadPosts()};
    d.append(t,edit,del);$('posts').append(d);
   });
  }
