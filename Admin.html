@@ -43,8 +43,9 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <option value="Birthday Shayari">🎂 Birthday Shayari</option>
 <option value="Good Morning">🌅 Good Morning</option>
 </select>
+<label class="daily-option" style="display:flex;align-items:center;gap:10px;margin:14px 0"><input id="dailyShayari" type="checkbox" style="width:auto;transform:scale(1.2)"> Set this post as <strong>Shayari of the Day</strong></label>
 <div class="row">
-<div><label for="tags">Additional Tags (comma-separated)</label><input id="tags"></div>
+<div><label for="tags">Additional Tags (comma-separated)</label><input id="tags">
 <div><label for="statusSelect">Status</label><select id="statusSelect"><option value="draft">Draft</option><option value="published">Published</option></select></div></div>
 <label for="media">Photo / Audio / Video / PDF / DOC / DOCX (max 50 MB)</label>
 <input id="media" type="file" accept="image/*,audio/*,video/mp4,.pdf,.doc,.docx">
@@ -124,7 +125,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   if(error){msg('Log In नहीं हुआ: '+error.message);return}user=data.user;await showApp();
  };
  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
- $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='Shayari';$('shayariCategory').value='';$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
+ $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='Shayari';$('shayariCategory').value='';$('dailyShayari').checked=false;$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
  $('saveBtn').onclick=async()=>{
   if(!$('title').value.trim()||!$('body').value.trim()){msg('Title और Content भरें।');return}
   $('saveBtn').disabled=true;
@@ -135,7 +136,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
     const {error}=await sb.storage.from('poet-media').upload(path,file);
     if(error){msg('File upload error: '+error.message);return}media_path=path}
    const row={title:$('title').value.trim(),content:$('body').value,category:$('category').value,status:$('statusSelect').value,
-    tags:[...new Set([...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),$('shayariCategory').value].filter(Boolean))],updated_at:new Date().toISOString()};
+    tags:[...new Set([...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),$('shayariCategory').value,$('dailyShayari').checked?'आज की शायरी':''].filter(Boolean))],updated_at:new Date().toISOString()};
    if(media_path)row.media_path=media_path;
    const id=$('postId').value;const result=id?await sb.from('posts').update(row).eq('id',id):await sb.from('posts').insert(row);
    if(result.error){msg('Could not save: '+result.error.message);return}
@@ -151,7 +152,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
    t.textContent=p.title+' · '+p.category+' · '+p.status;
    const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
    edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'Shayari';
-    $('body').value=p.content||'';const postTags=Array.isArray(p.tags)?p.tags:[];const exploreCats=['Love Shayari','Zindagi Shayari','Sad Shayari','Anniversary Wishes','Dosti Shayari','Motivational','Birthday Shayari','Good Morning'];$('shayariCategory').value=exploreCats.find(x=>postTags.includes(x))||'';$('tags').value=postTags.filter(x=>!exploreCats.includes(x)).join(', ');$('statusSelect').value=p.status||'draft';window.scrollTo(0,0)};
+    $('body').value=p.content||'';const postTags=Array.isArray(p.tags)?p.tags:[];const exploreCats=['Love Shayari','Zindagi Shayari','Sad Shayari','Anniversary Wishes','Dosti Shayari','Motivational','Birthday Shayari','Good Morning'];$('shayariCategory').value=exploreCats.find(x=>postTags.includes(x))||'';$('dailyShayari').checked=postTags.includes('आज की शायरी')||postTags.includes('Shayari of the Day');$('tags').value=postTags.filter(x=>!exploreCats.includes(x)&&x!=='आज की शायरी'&&x!=='Shayari of the Day').join(', ');$('statusSelect').value=p.status||'draft';window.scrollTo(0,0)};
    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete';
    del.onclick=async()=>{if(!confirm('यह Content हटाएँ?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
     msg(error?'Delete error: '+error.message:'Content हटा दी गई।');await loadPosts()};
