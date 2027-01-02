@@ -16,8 +16,8 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 </style></head><body><main class="wrap">
 <h1>Kalam-e-Azad · Admin</h1><p class="muted">For website owner only. Never share your password.</p>
 <div id="status" class="status">Checking setup…</div>
-<section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">Email</label>
-<input id="email" type="email" autocomplete="username" value="user">
+<section id="login" class="box hidden"><h2>Admin Login</h2><label for="email">Admin Username</label>
+<input id="email" type="text" inputmode="email" autocomplete="username" placeholder="Enter admin login ID">
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" type="button">Log In</button></section>
 <section id="app" class="hidden">
@@ -29,7 +29,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <div class="box"><div class="row"><h2>New Post / Edit Post</h2>
 <div><button class="secondary" id="logoutBtn" type="button">Logout</button></div></div>
 <input id="postId" type="hidden"><label for="title">Title</label><input id="title">
-<label for="category">Type</label><select id="category"><option>Shayari</option><option>Poem</option><option>Ghazal</option><option>Nazm</option><option>Article</option><option>Other</option></select>
+<label for="category">Type</label><select id="category"><option value="शायरी">Shayari</option><option value="कविता">Poem</option><option value="ग़ज़ल">Ghazal</option><option value="नज़्म">Nazm</option><option value="लेख">Article</option><option value="अन्य">Other</option></select>
 <label for="body">Content</label><textarea id="body"></textarea>
 <label for="shayariCategory">Explore Shayari Category</label>
 <select id="shayariCategory">
@@ -50,7 +50,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <label for="media">Photo / Audio / Video / PDF / DOC / DOCX (max 50 MB)</label>
 <input id="media" type="file" accept="image/*,audio/*,video/mp4,.pdf,.doc,.docx">
 <button id="saveBtn" type="button">Save</button><button class="secondary" id="clearBtn" type="button">New Form</button></div>
-<div class="box"><h2>आपकी Contentएँ</h2><div id="posts"></div></div></section></main>
+<div class="box"><h2>Your Posts</h2><div id="posts"></div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -65,14 +65,14 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
    msg('Supabase URL and publishable/anon key were not found in config.js. Never enter a secret/service_role key.');return}
   try{sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
    const {data,error}=await sb.auth.getSession();if(error)throw error;
-   if(data.session){user=data.session.user;await showApp()}else showLogin('सेटअप लोड हो गया। Admin Email और Password डालकर Log In करें।');
+   if(data.session){user=data.session.user;await showApp()}else showLogin('Setup ready. Enter your Admin Username and Password to log in.');
   }catch(e){msg('Supabase connection error: '+(e.message||e))}
  }
  async function showApp(){
   const {data:ok,error}=await sb.rpc('is_admin');
   if(error){showLogin('Admin check error: '+error.message+'. Check the is_admin() function in Supabase.');return}
   if(!ok){await sb.auth.signOut();showLogin('This account is not in the Admin list. Check admin permissions in Supabase.');return}
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin Log In सफल।');await loadProfilePhoto();await loadPosts();
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');msg('Admin login successful.');await loadProfilePhoto();await loadPosts();
  }
 
  const profilePath=()=>PROFILE_OWNER_ID+'/profile-photo.jpg';
@@ -84,7 +84,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   }
   profileSelectedFile=file;
   const reader=new FileReader();
-  reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('फोटो चुन ली गई है। अब Upload / Change Photo दबाएँ।');};
+  reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('Photo selected. Now click Upload / Change Photo.');};
   reader.onerror=()=>{img.classList.add('hidden');msg('Could not preview the photo. Please choose another photo.');};
   reader.readAsDataURL(file);
  }
@@ -122,12 +122,12 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  };
  $('loginBtn').onclick=async()=>{
   const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-  if(error){msg('Log In नहीं हुआ: '+error.message);return}user=data.user;await showApp();
+  if(error){msg('Login failed: '+error.message);return}user=data.user;await showApp();
  };
  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
- $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='Shayari';$('shayariCategory').value='';$('dailyShayari').checked=false;$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
+ $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='शायरी';$('shayariCategory').value='';$('dailyShayari').checked=false;$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
  $('saveBtn').onclick=async()=>{
-  if(!$('title').value.trim()||!$('body').value.trim()){msg('Title और Content भरें।');return}
+  if(!$('title').value.trim()||!$('body').value.trim()){msg('Please enter a title and content.');return}
   $('saveBtn').disabled=true;
   try{
    let media_path=null;const file=$('media').files[0];
@@ -140,22 +140,22 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
    if(media_path)row.media_path=media_path;
    const id=$('postId').value;const result=id?await sb.from('posts').update(row).eq('id',id):await sb.from('posts').insert(row);
    if(result.error){msg('Could not save: '+result.error.message);return}
-   $('clearBtn').click();msg('Content सेव हो गई।');await loadPosts();
-  }catch(e){msg('त्रुटि: '+(e.message||e))}finally{$('saveBtn').disabled=false}
+   $('clearBtn').click();msg('Content saved.');await loadPosts();
+  }catch(e){msg('Error: '+(e.message||e))}finally{$('saveBtn').disabled=false}
  };
  async function loadPosts(){
   const {data,error}=await sb.from('posts').select('*').order('created_at',{ascending:false});
-  if(error){$('posts').textContent='Contentएँ लोड नहीं हुईं: '+error.message;return}
+  if(error){$('posts').textContent='Could not load posts: '+error.message;return}
   $('posts').innerHTML='';
   (data||[]).forEach(p=>{
    const d=document.createElement('div');d.className='item';const t=document.createElement('strong');
    t.textContent=p.title+' · '+p.category+' · '+p.status;
    const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
-   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'Shayari';
+   edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'शायरी';
     $('body').value=p.content||'';const postTags=Array.isArray(p.tags)?p.tags:[];const exploreCats=['Love Shayari','Zindagi Shayari','Sad Shayari','Anniversary Wishes','Dosti Shayari','Motivational','Birthday Shayari','Good Morning'];$('shayariCategory').value=exploreCats.find(x=>postTags.includes(x))||'';$('dailyShayari').checked=postTags.includes('आज की शायरी')||postTags.includes('Shayari of the Day');$('tags').value=postTags.filter(x=>!exploreCats.includes(x)&&x!=='आज की शायरी'&&x!=='Shayari of the Day').join(', ');$('statusSelect').value=p.status||'draft';window.scrollTo(0,0)};
    const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete';
-   del.onclick=async()=>{if(!confirm('यह Content हटाएँ?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
-    msg(error?'Delete error: '+error.message:'Content हटा दी गई।');await loadPosts()};
+   del.onclick=async()=>{if(!confirm('Delete this post?'))return;const {error}=await sb.from('posts').delete().eq('id',p.id);
+    msg(error?'Delete error: '+error.message:'Post deleted.');await loadPosts()};
    d.append(t,edit,del);$('posts').append(d);
   });
  }
