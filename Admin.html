@@ -23,7 +23,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <section id="app" class="hidden">
 <div class="box"><h2>Homepage Profile Photo</h2><p class="muted">This photo will appear next to your name on the homepage. Choose JPG, PNG, or WebP.</p>
 <img id="profilePreview" class="preview hidden" alt="Profile photo preview">
-<label for="profileFile">Choose a profile photo from Gallery</label><input id="profileFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp">
+<label for="profileFile">Choose a profile photo from Gallery</label><input id="profileFile" type="file" accept="image/*" onchange="window.kalamProfileFileChanged && window.kalamProfileFileChanged(this)"><p id="profileFileName" class="muted">No photo selected yet.</p>
 <div class="profile-actions"><button id="uploadProfileBtn" type="button">Upload / Change Photo</button><button class="secondary" id="deleteProfileBtn" type="button">Remove Photo</button></div>
 <p class="muted">Uploading a new photo will replace the existing one.</p></div>
 <div class="box"><div class="row"><h2>New Post / Edit Post</h2>
@@ -78,17 +78,21 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  const profilePath=()=>PROFILE_OWNER_ID+'/profile-photo.jpg';
  function showSelectedProfileFile(file){
   const img=$('profilePreview');
-  if(!file){profileSelectedFile=null;msg('No photo selected.');return;}
+  const nameEl=$('profileFileName');
+  if(!file){profileSelectedFile=null;if(nameEl)nameEl.textContent='No photo selected yet.';msg('No photo selected.');return;}
   if(!file.type.startsWith('image/') && !/\.(jpe?g|png|webp)$/i.test(file.name||'')){
    profileSelectedFile=null;msg('Please choose a JPG, PNG, or WebP photo.');return;
   }
   profileSelectedFile=file;
+  if(nameEl)nameEl.textContent='Selected: '+file.name+' ('+Math.round(file.size/1024)+' KB). अब Upload / Change Photo दबाएँ।';
+  msg('Photo selected: '+file.name+'. Now click Upload / Change Photo.');
   const reader=new FileReader();
   reader.onload=()=>{img.src=reader.result;img.classList.remove('hidden');msg('Photo selected. Now click Upload / Change Photo.');};
   reader.onerror=()=>{img.classList.add('hidden');msg('Could not preview the photo. Please choose another photo.');};
   reader.readAsDataURL(file);
  }
  // Android gallery कुछ ब्राउज़र में input/change और focus के बाद फ़ाइल उपलब्ध कराती है।
+ window.kalamProfileFileChanged=input=>showSelectedProfileFile(input.files && input.files[0]);
  $('profileFile').addEventListener('change',e=>showSelectedProfileFile(e.target.files && e.target.files[0]));
  $('profileFile').addEventListener('input',e=>{if(e.target.files && e.target.files[0])showSelectedProfileFile(e.target.files[0]);});
  window.addEventListener('focus',()=>{const f=$('profileFile').files && $('profileFile').files[0];if(f && f!==profileSelectedFile)showSelectedProfileFile(f);});
@@ -108,7 +112,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   try{
    const {error}=await sb.storage.from('poet-media').upload(profilePath(),file,{upsert:true,contentType:mime,cacheControl:'0'});
    if(error)throw error;
-   $('profileFile').value='';profileSelectedFile=null;await loadProfilePhoto();msg('Profile photo uploaded. Refresh the homepage.');
+   $('profileFile').value='';profileSelectedFile=null;const nameEl=$('profileFileName');if(nameEl)nameEl.textContent='No photo selected yet.';await loadProfilePhoto();msg('Profile photo uploaded. Refresh the homepage.');
   }catch(e){msg('Photo upload failed: '+(e.message||e))}
   finally{$('uploadProfileBtn').disabled=false}
  };
