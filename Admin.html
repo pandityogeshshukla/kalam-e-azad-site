@@ -28,7 +28,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
 <p class="muted">Uploading a new photo will replace the existing one.</p></div>
 <div class="box"><div class="row"><h2>New Post / Edit Post</h2>
 <div><button class="secondary" id="logoutBtn" type="button">Logout</button></div></div>
-<input id="postId" type="hidden"><label for="title">Title</label><input id="title">
+<input id="postId" type="hidden"><label for="title">Title <span class="muted">(Optional for Shayari; required for other types)</span></label><input id="title" placeholder="Enter a title (optional for Shayari)">
 <label for="category">Type</label><select id="category"><option value="शायरी">Shayari</option><option value="कविता">Poem</option><option value="ग़ज़ल">Ghazal</option><option value="नज़्म">Nazm</option><option value="लेख">Article</option><option value="अन्य">Other</option></select>
 <label for="body">Content</label><textarea id="body"></textarea>
 <label for="shayariCategory">Explore Shayari Category</label>
@@ -127,7 +127,8 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
  $('clearBtn').onclick=()=>{['postId','title','body','tags'].forEach(x=>$(x).value='');$('category').value='शायरी';$('shayariCategory').value='';$('dailyShayari').checked=false;$('statusSelect').value='draft';$('media').value='';msg('New Form तैयार है।')};
  $('saveBtn').onclick=async()=>{
-  if(!$('title').value.trim()||!$('body').value.trim()){msg('Please enter a title and content.');return}
+  if(!$('body').value.trim()){msg('Please enter the content.');return}
+  if($('category').value!=='शायरी'&&!$('title').value.trim()){msg('Please enter a title for poems, ghazals, nazms, articles, and other posts.');$('title').focus();return}
   $('saveBtn').disabled=true;
   try{
    let media_path=null;const file=$('media').files[0];
@@ -135,7 +136,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
     const safe=file.name.replace(/[^\w.\-]/g,'_'),path=user.id+'/'+Date.now()+'-'+safe;
     const {error}=await sb.storage.from('poet-media').upload(path,file);
     if(error){msg('File upload error: '+error.message);return}media_path=path}
-   const row={title:$('title').value.trim(),content:$('body').value,category:$('category').value,status:$('statusSelect').value,
+   const row={title:$('title').value.trim()||null,content:$('body').value,category:$('category').value,status:$('statusSelect').value,
     tags:[...new Set([...$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),$('shayariCategory').value,$('dailyShayari').checked?'आज की शायरी':''].filter(Boolean))],updated_at:new Date().toISOString()};
    if(media_path)row.media_path=media_path;
    const id=$('postId').value;const result=id?await sb.from('posts').update(row).eq('id',id):await sb.from('posts').insert(row);
@@ -149,7 +150,7 @@ button:disabled{opacity:.55}.secondary{background:transparent;color:var(--gold);
   $('posts').innerHTML='';
   (data||[]).forEach(p=>{
    const d=document.createElement('div');d.className='item';const t=document.createElement('strong');
-   t.textContent=p.title+' · '+p.category+' · '+p.status;
+   t.textContent=(p.title||'Untitled Shayari')+' · '+p.category+' · '+p.status;
    const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';
    edit.onclick=()=>{$('postId').value=p.id;$('title').value=p.title||'';$('category').value=p.category||'शायरी';
     $('body').value=p.content||'';const postTags=Array.isArray(p.tags)?p.tags:[];const exploreCats=['Love Shayari','Zindagi Shayari','Sad Shayari','Anniversary Wishes','Dosti Shayari','Motivational','Birthday Shayari','Good Morning'];$('shayariCategory').value=exploreCats.find(x=>postTags.includes(x))||'';$('dailyShayari').checked=postTags.includes('आज की शायरी')||postTags.includes('Shayari of the Day');$('tags').value=postTags.filter(x=>!exploreCats.includes(x)&&x!=='आज की शायरी'&&x!=='Shayari of the Day').join(', ');$('statusSelect').value=p.status||'draft';window.scrollTo(0,0)};
